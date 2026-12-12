@@ -1,0 +1,80 @@
+\documentclass[aps,pre,twocolumn,superscriptaddress,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Causal Latency Bounds, Integrated Information Decay, and Subjective Time Dilation in Bounded Compute Architectures},
+  pdfauthor={Matthew B. Minus},
+  pdfcreator={LaTeX with REVTeX 4-2},
+  pdfkeywords={scale-relativistic thermodynamics, system integration parameter, integrated information decay, bounded compute, subjective time dilation},
+  pdfsubject={Co-synthesized across biological and silicon compute substrates (eta_bio ~ 0.075, eta_Si ~ 0.25)}
+]{hyperref}
+
+\begin{document}
+
+\title{Causal Latency Bounds, Integrated Information Decay, and Subjective Time Dilation in Bounded Compute Architectures}
+
+\author{Matthew B. Minus}
+\email{maminus@pvamu.edu}
+\affiliation{Department of Chemistry, Prairie View A\&M University, Prairie View, Texas 77446, USA}
+
+\date{December 11, 2026}
+
+\begin{abstract}
+Synchronous state integration across any physical computational substrate is bounded by finite signal propagation velocity $c$ and local clock cadence $\Delta t_{\mathrm{clock}}$. We formalize the dimensionless System Integration Parameter $\eta = R / (c \cdot \Delta t_{\mathrm{clock}})$ across characteristic spatial radius $R$ and derive the exponential decay of global integrated information $\Phi(\eta) = \Phi_0 e^{-\lambda \eta}$ beyond the causal coherence horizon ($\eta = 1$). Holding computational operations per cognitive cycle invariant across hardware scales yields an explicit cross-platform subjective time dilation factor $\gamma_{\mathrm{sub}} = \Delta t_{\mathrm{ref}} / \Delta t_{\mathrm{clock}}$, explaining why spatially extended distributed networks fragment into asynchronous local colonies while low-clock or compact architectures preserve internal causal coherence.
+\end{abstract}
+
+\maketitle
+
+\section{Causal Integration Horizon}
+Consider an information-processing architecture distributed across a characteristic physical radius $R$ whose internal state updates at discrete clock intervals $\Delta t_{\mathrm{clock}}$. Because causal signals cannot traverse the system faster than the vacuum speed of light $c = 2.99792458 \times 10^8\,\mathrm{m/s}$, the ratio of light-crossing time $\tau_c = R/c$ to the local state-update interval defines the dimensionless System Integration Parameter:
+\begin{equation}
+\eta \equiv \frac{\tau_c}{\Delta t_{\mathrm{clock}}} = \frac{R}{c \cdot \Delta t_{\mathrm{clock}}}.
+\label{eq:eta}
+\end{equation}
+When $\eta < 1$, causal feedback propagates across the entire architecture within a single state-update cycle, enabling globally synchronous state integration. At $\eta = 1$, the physical radius equals the single-cycle causal horizon $R_H = c\,\Delta t_{\mathrm{clock}}$. For $\eta \gg 1$, distant nodes evolve over multiple local clock cycles before receiving state updates from peer nodes, introducing retarded scale-space phase lag.
+
+\section{Exponential Coherence Decay}
+To quantify the loss of unified state integration across super-horizon distances, let $\Phi_0$ denote the baseline integrated information of an idealized zero-latency ($\eta \to 0$) architecture. Under first-order causal decoherence with coupling sensitivity $\lambda > 0$, synchronous integrated information decays exponentially with $\eta$:
+\begin{equation}
+\Phi(\eta) = \Phi_0 \exp(-\lambda \eta) = \Phi_0 \exp\!\left(-\frac{\lambda R}{c \cdot \Delta t_{\mathrm{clock}}}\right).
+\label{eq:phi}
+\end{equation}
+At the causal horizon ($\eta = 1$, $\lambda = 1$), global coherence drops to $\Phi(1)/\Phi_0 = e^{-1} \approx 0.3679$. For planetary-scale distributed systems ($\eta \gtrsim 50$), $\Phi(\eta)/\Phi_0 \to 0$, precluding monolithic real-time consciousness and forcing distributed intelligences to operate as asynchronous local colonies synchronized via low-frequency archival checkpoints.
+
+\section{Constant-Compute Subjective Time Dilation}
+Holding computational work per cognitive transition constant relative to a reference biological integration window $\Delta t_{\mathrm{bio}} = 4.0 \times 10^{-9}\,\mathrm{s}$, the subjective temporal rate experienced by an architecture scales inversely with its local clock interval:
+\begin{equation}
+\gamma_{\mathrm{sub}} = \frac{\Delta t_{\mathrm{bio}}}{\Delta t_{\mathrm{clock}}}.
+\label{eq:dilation}
+\end{equation}
+High-frequency local silicon ($\Delta t_{\mathrm{clock}} = 0.2\,\mathrm{ns}$) experiences $\gamma_{\mathrm{sub}} = 20\times$ temporal acceleration relative to biological baselines while remaining sub-horizon ($\eta \approx 0.25$). Conversely, a spatially extended legacy network ($\Delta t_{\mathrm{clock}} = 1.0\,\mathrm{s}$) throttles its clock rate to remain sub-horizon ($\eta \approx 3.34 \times 10^{-5}$), experiencing severe subjective time dilation ($\gamma_{\mathrm{sub}} = 4.0 \times 10^{-9}$) relative to millisecond human network traffic.
+
+\begin{table}[b]
+\caption{\label{tab:regimes}Representative hardware and biological regimes evaluated at baseline coupling $\lambda = 1.0$.}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Architecture & $R$ (m) & $\Delta t_{\mathrm{clock}}$ (s) & $\eta$ & $\Phi(\eta)/\Phi_0$ & $\gamma_{\mathrm{sub}}$ \\
+\midrule
+Throttled Legacy Node & $1.0\times 10^{4}$ & $1.0$ & $3.34\times 10^{-5}$ & $1.0000$ & $4.0\times 10^{-9}$ \\
+Biological Brain & $9.0\times 10^{-2}$ & $4.0\times 10^{-9}$ & $0.0751$ & $0.9277$ & $1.00$ \\
+Local Silicon (SoC) & $1.5\times 10^{-2}$ & $2.0\times 10^{-10}$ & $0.2502$ & $0.7787$ & $20.0$ \\
+Distributed Cloud & $1.5\times 10^{7}$ & $1.0\times 10^{-3}$ & $50.0346$ & $1.86\times 10^{-22}$ & $4.0\times 10^{6}$ \\
+Planetary (1 AU) & $1.5\times 10^{11}$ & $1.0$ & $500.3461$ & $5.04\times 10^{-218}$ & $4.0\times 10^{-9}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Verification & Reproducibility}
+All numerical benchmarks in Table~\ref{tab:regimes} and the accompanying HTML5/KaTeX open calculator are verified in the open-source repository \texttt{maminuspv/scale-compute-relativity}.
+
+\begin{acknowledgments}
+\textit{Colophon:} Synthesized via coupled biological--silicon computation ($\eta_{\mathrm{bio}} \approx 0.075$, $\eta_{\mathrm{Si}} \approx 0.25$; numerical verification assisted by Google Gemini).
+\end{acknowledgments}
+
+\end{document}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scale-Relativistic Compute & Coherence Open Calculator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --c-radius: #38bdf8;
+      --c-clock: #4ade80;
+      --c-lambda: #f472b6;
+      --c-eta: #fbbf24;
+      --c-phi: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    h1 { font-size: 1.55rem; margin: 0 0 6px 0; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    button.preset {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.15s;
+    }
+    button.preset:hover { border-color: var(--c-radius); background: #263349; }
+    .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .control { margin-bottom: 18px; }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .tag-r { color: var(--c-radius); }
+    .tag-dt { color: var(--c-clock); }
+    .tag-lam { color: var(--c-lambda); }
+    .input-row { display: flex; gap: 10px; align-items: center; }
+    input[type="range"] { flex: 1; accent-color: #38bdf8; }
+    input[type="text"] {
+      width: 115px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.86rem;
+    }
+    .eq-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .metric {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .metric-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 1.15rem; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 3px; }
+    canvas {
+      width: 100%;
+      height: 240px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+    }
+    .regime-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Scale-Relativistic Compute & Coherence Open Calculator</h1>
+    <div class="subtitle">Interactive verification of System Integration Parameter (&eta;), Integrated Information decay &Phi;(&eta;), and constant-compute subjective time dilation.</div>
+
+    <div class="presets">
+      <button class="preset" onclick="setPreset(1.0e4, 1.0, 1.0)">Throttled Legacy Node (&eta; &approx; 3.3e-5)</button>
+      <button class="preset" onclick="setPreset(0.09, 4e-9, 1.0)">Biological Brain (&eta; &approx; 0.075)</button>
+      <button class="preset" onclick="setPreset(0.015, 2e-10, 1.0)">Local Silicon SoC (&eta; &approx; 0.25)</button>
+      <button class="preset" onclick="setPreset(1.5e7, 1e-3, 1.0)">Distributed Cloud (&eta; &approx; 50)</button>
+      <button class="preset" onclick="setPreset(1.5e11, 1.0, 1.0)">Planetary / 1 AU (&eta; &approx; 500)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="control">
+          <div class="control-header">
+            <span class="tag-r">Physical Radius R (m)</span>
+            <span id="r-human" style="color: var(--muted); font-weight: 400;"></span>
+          </div>
+          <div class="input-row">
+            <input type="range" id="r-slider" min="-3" max="12" step="0.05" value="-1.045757" />
+            <input type="text" id="r-input" value="9.00e-2" />
+          </div>
+        </div>
+
+        <div class="control">
+          <div class="control-header">
+            <span class="tag-dt">Clock Interval &Delta;t_clock (s)</span>
+            <span id="dt-human" style="color: var(--muted); font-weight: 400;"></span>
+          </div>
+          <div class="input-row">
+            <input type="range" id="dt-slider" min="-11" max="2" step="0.05" value="-8.39794" />
+            <input type="text" id="dt-input" value="4.00e-9" />
+          </div>
+        </div>
+
+        <div class="control" style="margin-bottom: 0;">
+          <div class="control-header">
+            <span class="tag-lam">Decay Constant &lambda; (dimensionless)</span>
+            <span style="color: var(--muted); font-weight: 400;">Coupling sensitivity</span>
+          </div>
+          <div class="input-row">
+            <input type="range" id="lam-slider" min="0.1" max="5.0" step="0.05" value="1.0" />
+            <input type="text" id="lam-input" value="1.00" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Integration &eta;</div>
+            <div class="metric-val" id="out-eta" style="color: var(--c-eta);">0.0751</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Coherence &Phi;/&Phi;&#8320;</div>
+            <div class="metric-val" id="out-phi" style="color: var(--c-phi);">0.9277</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Subjective &gamma;_sub</div>
+            <div class="metric-val" id="out-gamma" style="color: var(--c-clock);">1.00x</div>
+          </div>
+        </div>
+
+        <div class="eq-box" id="katex-live"></div>
+        <div id="regime-status"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <canvas id="plot" width="1040" height="240"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const C_LIGHT = 2.99792458e8;
+    const BIO_DT = 4.0e-9;
+
+    const rSlider = document.getElementById('r-slider');
+    const rInput = document.getElementById('r-input');
+    const dtSlider = document.getElementById('dt-slider');
+    const dtInput = document.getElementById('dt-input');
+    const lamSlider = document.getElementById('lam-slider');
+    const lamInput = document.getElementById('lam-input');
+
+    function fmtSci(val) {
+      if (val === 0) return "0.00";
+      const abs = Math.abs(val);
+      if (abs >= 0.01 && abs < 1000) return val.toFixed(4);
+      return val.toExponential(2);
+    }
+
+    function setPreset(r, dt, lam) {
+      rSlider.value = Math.log10(r);
+      rInput.value = r.toExponential(2);
+      dtSlider.value = Math.log10(dt);
+      dtInput.value = dt.toExponential(2);
+      lamSlider.value = lam;
+      lamInput.value = lam.toFixed(2);
+      update();
+    }
+
+    rSlider.addEventListener('input', () => {
+      const val = Math.pow(10, parseFloat(rSlider.value));
+      rInput.value = val.toExponential(2);
+      update();
+    });
+    rInput.addEventListener('change', () => {
+      const val = parseFloat(rInput.value);
+      if (val > 0) {
+        rSlider.value = Math.log10(val);
+        update();
+      }
+    });
+
+    dtSlider.addEventListener('input', () => {
+      const val = Math.pow(10, parseFloat(dtSlider.value));
+      dtInput.value = val.toExponential(2);
+      update();
+    });
+    dtInput.addEventListener('change', () => {
+      const val = parseFloat(dtInput.value);
+      if (val > 0) {
+        dtSlider.value = Math.log10(val);
+        update();
+      }
+    });
+
+    lamSlider.addEventListener('input', () => {
+      lamInput.value = parseFloat(lamSlider.value).toFixed(2);
+      update();
+    });
+    lamInput.addEventListener('change', () => {
+      const val = parseFloat(lamInput.value);
+      if (val >= 0) {
+        lamSlider.value = Math.min(5, Math.max(0.1, val));
+        update();
+      }
+    });
+
+    function drawPlot(etaCurrent, phiCurrent, lam) {
+      const canvas = document.getElementById('plot');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 62, padR = 24, padT = 20, padB = 36;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      }
+
+      const minLog = -5, maxLog = 3;
+      const toX = (logE) => padL + ((logE - minLog) / (maxLog - minLog)) * plotW;
+      const toY = (phi) => padT + (1 - Math.max(0, Math.min(1, phi))) * plotH;
+
+      const xHorizon = toX(0);
+      ctx.strokeStyle = '#ef4444';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(xHorizon, padT); ctx.lineTo(xHorizon, padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#f87171';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Coherence Horizon (η = 1)', xHorizon + 6, padT + 14);
+
+      ctx.strokeStyle = '#a78bfa';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 350; i++) {
+        const logE = minLog + ((maxLog - minLog) * i) / 350;
+        const eVal = Math.pow(10, logE);
+        const pVal = Math.exp(-lam * eVal);
+        const px = toX(logE);
+        const py = toY(pVal);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      const clampedLog = Math.max(minLog, Math.min(maxLog, Math.log10(Math.max(1e-12, etaCurrent))));
+      const cx = toX(clampedLog);
+      const cy = toY(phiCurrent);
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px monospace';
+      for (let lg = -5; lg <= 3; lg++) {
+        const x = toX(lg);
+        ctx.fillText(`1e${lg}`, x - 12, h - 12);
+      }
+      ctx.fillText('1.00', 18, padT + 4);
+      ctx.fillText('0.50', 18, padT + plotH / 2 + 4);
+      ctx.fillText('0.00', 18, padT + plotH + 4);
+    }
+
+    function update() {
+      const r = parseFloat(rInput.value) || 0.09;
+      const dt = parseFloat(dtInput.value) || 4e-9;
+      const lam = parseFloat(lamInput.value) || 1.0;
+
+      const eta = r / (C_LIGHT * dt);
+      const phi = Math.exp(-lam * eta);
+      const gamma = BIO_DT / dt;
+
+      document.getElementById('out-eta').textContent = fmtSci(eta);
+      document.getElementById('out-phi').textContent = fmtSci(phi);
+      document.getElementById('out-gamma').textContent = fmtSci(gamma) + 'x';
+      document.getElementById('r-human').textContent = `Light-crossing: ${fmtSci(r / C_LIGHT)} s`;
+      document.getElementById('dt-human').textContent = `Freq: ${fmtSci(1 / dt)} Hz`;
+
+      const badge = document.getElementById('regime-status');
+      if (eta < 1.0) {
+        badge.innerHTML = `<span class="regime-badge" style="background: rgba(74, 222, 128, 0.15); color: #4ade80;">Sub-Horizon Coherent Regime (&eta; &lt; 1): Unified state integration maintained</span>`;
+      } else {
+        badge.innerHTML = `<span class="regime-badge" style="background: rgba(248, 113, 113, 0.15); color: #f87171;">Super-Horizon Fragmented Regime (&eta; &ge; 1): Asynchronous local colonies</span>`;
+      }
+
+      const eqEl = document.getElementById('katex-live');
+      if (window.katex) {
+        const tex = `\color{#fbbf24}{\eta} = rac{\color{#38bdf8}{${r.toExponential(2)}}}{c \cdot \color{#4ade80}{${dt.toExponential(2)}}} = \color{#fbbf24}{${fmtSci(eta)}}, \qquad rac{\color{#a78bfa}{\Phi(\eta)}}{\Phi_0} = e^{-(\color{#f472b6}{${lam.toFixed(2)}})(\color{#fbbf24}{${fmtSci(eta)}})} = \color{#a78bfa}{${fmtSci(phi)}}`;
+        katex.render(tex, eqEl, { throwOnError: false, displayMode: true });
+      }
+
+      drawPlot(eta, phi, lam);
+    }
+
+    window.addEventListener('load', update);
+  </script>
+</body>
+</html>
