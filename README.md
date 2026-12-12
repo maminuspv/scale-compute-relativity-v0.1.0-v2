@@ -1,6 +1,7 @@
 # Scale-Relativistic Compute & System Integration Parameter Framework
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+https://doi.org/10.5281/zenodo.25109326
 
 Quantitative framework, REVTeX 4-2 technical note, numerical verification suite, and interactive open calculator modeling causal integration limits, exponential coherence decay, and cross-scale subjective time dilation across bounded physical architectures.
 
