@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Scale-Relativistic Compute and System Integration Parameter Framework"
+message: "If you use this software or theoretical framework, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: Matthew B.
+    family-names: Minus
+    email: maminus@pvamu.edu
+    affiliation: "Department of Chemistry, Prairie View A&M University"
+repository-code: "https://github.com/maminuspv/scale-compute-relativity"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-11"
+keywords:
+  - scale-relativistic thermodynamics
+  - system integration parameter
+  - integrated information decay
+  - retarded scale-space operators
+  - bounded compute
+  - subjective time dilation
+abstract: >-
+  Reproducible verification code, technical note, and interactive open calculator
+  formalizing the dimensionless System Integration Parameter (eta = R / (c * dt_clock)),
+  exponential coherence decay Phi(eta) = Phi_0 * exp(-lambda * eta), and
+  constant-compute subjective time dilation across biological, local silicon,
+  throttled distributed, cloud, and planetary scales.

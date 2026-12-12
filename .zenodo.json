@@ -1,0 +1,24 @@
+{
+  "title": "Scale-Relativistic Compute and System Integration Parameter Framework",
+  "upload_type": "software",
+  "description": "Reproducible verification code, REVTeX 4-2 technical note, unit tests, and interactive HTML5/KaTeX open calculator formalizing the dimensionless System Integration Parameter (eta = R / (c * dt_clock)), exponential Integrated Information decay Phi(eta) = Phi_0 * exp(-lambda * eta), and constant-compute subjective time dilation across biological, local silicon, throttled distributed, cloud, and planetary hardware scales.",
+  "creators": [
+    {
+      "name": "Minus, Matthew B.",
+      "affiliation": "Department of Chemistry, Prairie View A&M University"
+    }
+  ],
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "keywords": [
+    "scale-relativistic thermodynamics",
+    "system integration parameter",
+    "integrated information theory",
+    "retarded scale-space operators",
+    "bounded compute",
+    "subjective time dilation"
+  ],
+  "notes": "Computational verification and numerical synthesis performed with Google Gemini.",
+  "version": "0.1.0",
+  "language": "eng"
+}
